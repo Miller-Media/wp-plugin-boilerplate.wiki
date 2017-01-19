@@ -165,3 +165,4 @@ var mainController = mwp.controller( 'controller-name',
 * The `data-bind` attribute on the H1 element will keep the text inside the element synchronized with the value contained in your setting1 observable value on your view model.
 * The `data-bind` attribute on the button triggers the `sayHi` function on your view model when it is clicked.
 * The `sayHi` function in your view model updates the value in the `setting1` observable, and your H1 element magically changes its text.
+* There are lots of things you can do with data bindings in your HTML, including loops and more. Full documentation is available on the [KnockoutJS website](http://knockoutjs.com).
