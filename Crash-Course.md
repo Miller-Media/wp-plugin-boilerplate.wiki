@@ -4,7 +4,7 @@
 * Wordpress annotated methods on objects will only be attached to wordpress core when you do this:<br> `$mwp->attach( $objectInstance );`
 
 ## PHP Classes
-When you want to create a new class to put code in, simply add it to your plugin using the WP CLI like so:
+When it's time to create a new class to put code in, simply add it to your plugin using the WP CLI like so:
 
 ```
 $ wp mwp add-class myplugin-slug ClassName
@@ -13,12 +13,12 @@ $ wp mwp add-class myplugin-slug ClassName
 This will create a namespaced class in the form of `\VendorName\PackageName\ClassName` which is located in the `/classes/ClassName.php` file of your plugin.
 
 ### Create an instance:
-```
+```php
 $shinyNewObject = new \VendorName\PackageName\ClassName();
 ```
 ### Hook it into wordpress core:
 *Only needed if you have one or more @Wordpress annotations in the class*
-```
+```php
 $framework = \Modern\Wordpress\Framework::instance();
 $framework->attach( $shinyNewObject );
 ```
@@ -36,7 +36,7 @@ This will create a new html template in the templates directory named `/template
 
 ### Get your template content:
 
-```
+```php
 $template_content = $this->getPlugin()->getTemplateContent( 'views/template-name' );
 ```
 > Classes created using the `$ mwp add-class` command line are automatically bootstrapped with a getPlugin()
@@ -49,9 +49,34 @@ $template_content = $this->getPlugin()->getTemplateContent( 'views/template-name
 
 If you want to pass some variables to your template to use, this will make the $varname variable available inside your template:
 
-```
+```php
 $value = "Hello Dollie.";
 $template_content = $this->getPlugin()->getTemplateContent( 'views/template-name', array( 'varname' => $value ) );
-
 ```
 
+## Plugin Settings
+Your plugin includes a bootstrapped settings class that you can use to easily add a new settings to your plugin. It's located at `/classes/Settings.php`.
+
+### Add a new setting:
+*Here we are adding a setting named 'setting1'*
+```php
+/**
+ * ...
+ * @Wordpress\Options\Field( name="setting1", type="text", title="Setting 1", default="Hello Dollie." )
+ */
+class Settings extends \Modern\Wordpress\Plugin\Settings
+```
+
+### Use the setting in your code:
+
+```php
+// assuming your object has a getPlugin() method
+
+$setting_value = $this->getPlugin()->getSetting( 'setting1' );
+
+if ( $setting_value == 'Hello Dollie.' ) {
+    /* Manually save a new setting */
+    $this->getPlugin()->setSetting( 'setting1', 'Hello Dandy.' );
+    $this->getPlugin()->getSettings()->saveSettings();
+}
+```
