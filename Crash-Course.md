@@ -166,3 +166,98 @@ var mainController = mwp.controller( 'controller-name',
 * The `data-bind` attribute on the button triggers the `sayHi` function on your view model when it is clicked.
 * The `sayHi` function in your view model updates the value in the `setting1` observable, and your H1 element magically changes its text.
 * There are lots of things you can do with data bindings in your HTML, including loops and more. Full documentation is available on the [KnockoutJS website](http://knockoutjs.com).
+
+## Database Records
+
+Modern Wordpress provides a bootstrap class which implements the Active Record design pattern and allows you to quickly model and manipulate your database rows as objects. 
+
+### Create a database table and begin tracking it in your plugin
+
+Use the WP CLI to add the table name (without the wp_ prefix) to your plugin meta data. By doing this, the current structure of your database table will be built into your plugin whenever you build it using<br> `$ wp mwp build-plugin ...`. If you have multiple tables to track, include all their names separated by commas.
+```
+$ wp mwp update-meta myplugin-slug --tables="table_name"
+```
+
+### Create a new PHP class for your active record
+
+```
+$ wp mwp add-class myplugin-slug TableData
+```
+
+### Customize your PHP class according to the columns in your database
+
+```php
+/* classes/TableData.php */
+
+namespace VendorName\PackageName;
+
+class TableData extends \Modern\Wordpress\Pattern\ActiveRecord
+{
+	/**
+	 * @var	array		Required for all active record classes
+	 */
+	protected static $multitons = array();
+
+	/**
+	 * @var	string		Table name
+	 */
+	public static $table = "table_name";
+	
+	/**
+	 * @var	array		Table columns
+	 */
+	public static $columns = array(
+		'id',
+		'salutation',
+		'name',
+		'friends',
+	);
+	
+	/**
+	 * @var	string		Table primary key
+	 */
+	public static $key = 'id';
+	
+	/**
+	 * @var	string		Table column prefix
+	 */
+	public static $prefix = '';
+
+}
+```
+
+Now with your active record, you can query, create, update, and delete records from your database with ease.
+
+```php
+
+// Create a new record
+$record = new \VendorName\PackageName\TableData;
+$record->salutation = "Hello";
+$record->name = "Dollie.";
+$record->save();
+
+$new_record_id = $record->id;
+
+// Load a record
+$some_id = 2;
+$otherRecord = \VendorName\PackageName\TableData::load( $some_id );
+if ( $otherRecord !== NULL ) {
+    $otherRecord->salutation = "Hola";
+    $otherRecord->name = "Amigo.";
+    $otherRecord->save();
+}
+
+// Load specific records
+$records = \VendorName\PackageName\TableData::loadWhere( array( "name=%s", "Dollie." ) );
+foreach( $records as $r ) {
+    $r->friends = $r->friends + 1;
+    $r->save();
+}
+
+// Count records
+$total = \VendorName\PackageName\TableData::countWhere( array( "name=%s", "Dollie." ) );
+
+// Delete a record
+$record = \VendorName\PackageName\TableData::load( $new_record_id );
+$record->delete();
+```
