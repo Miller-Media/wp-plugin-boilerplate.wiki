@@ -1,5 +1,7 @@
 # Rundown
 * All of your plugin classes will be namespaced with your **\VendorName\PackageName** prefix.
+* The modern wordpress framework can be accessed using `$mwp = \Modern\Wordpress\Framework::instance();`
+* Wordpress annotated methods on objects will only be attached to wordpress core when you do this:<br> `$mwp->attach( $objectInstance );`
 
 ## PHP Classes
 When you want to create a new class to put code in, simply add it to your plugin using the WP CLI like so:
@@ -12,7 +14,13 @@ This will create a namespaced class in the form of `\VendorName\PackageName\Clas
 
 ### Create an instance:
 ```
-$object = new \VendorName\PackageName\ClassName();
+$shinyNewObject = new \VendorName\PackageName\ClassName();
+```
+### Hook it into wordpress core:
+*Only needed if you have one or more @Wordpress annotations in the class*
+```
+$framework = \Modern\Wordpress\Framework::instance();
+$framework->attach( $shinyNewObject );
 ```
 
 ## HTML Templating
