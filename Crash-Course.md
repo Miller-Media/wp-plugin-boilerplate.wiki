@@ -1,6 +1,20 @@
 # Rundown
 * All of your plugin classes will be namespaced with your **\VendorName\PackageName** prefix.
 
+## PHP Classes
+When you want to create a new class to put code in, simply add it to your plugin using the WP CLI like so:
+
+```
+$ wp mwp add-class myplugin-slug ClassName
+```
+
+This will create a namespaced class in the form of `\VendorName\PackageName\ClassName` which is located in the `/classes/ClassName.php` file of your plugin.
+
+### Create an instance:
+```
+$object = new \VendorName\PackageName\ClassName();
+```
+
 ## HTML Templating
 Business logic should remain completely separate from HTML templates to allow them to be easily overridden by themes, and for easier management. MWP templates are stored in the `/templates` subfolder of your plugin. They can be organized into additional subfolders within the templates directory to better delineate between them.
 
@@ -32,3 +46,4 @@ $value = "Hello Dollie.";
 $template_content = $this->getPlugin()->getTemplateContent( 'views/template-name', array( 'varname' => $value ) );
 
 ```
+
