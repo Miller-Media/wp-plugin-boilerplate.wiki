@@ -58,7 +58,7 @@ $template_content = $this->getPlugin()->getTemplateContent( 'views/template-name
 Your plugin includes a bootstrapped settings class that you can use to easily add a new settings to your plugin. It's located at `/classes/Settings.php`.
 
 ### Add a new setting:
-*Here we are adding a setting named 'setting1'*
+*Here we are adding a setting named 'setting1' using annotations.*
 ```php
 /**
  * ...
