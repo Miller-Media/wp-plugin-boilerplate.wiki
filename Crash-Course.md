@@ -80,3 +80,45 @@ if ( $setting_value == 'Hello Dollie.' ) {
     $this->getPlugin()->getSettings()->saveSettings();
 }
 ```
+
+## Stylesheets and Scripts
+
+### Create a new stylesheet or script from WP CLI:
+```
+$ wp mwp add-js myplugin-slug script-name
+$ wp mwp add-css myplugin-slug stylesheet-name
+```
+
+This will create a new stylesheet located at `/assets/css/stylesheet-name.css` and a new javascript module located at `/assets/js/script-name.js`.
+
+### Reference the stylesheet/script in your plugin:
+> [Documentation](https://github.com/Miller-Media/modern-wordpress/wiki/@Annotations)
+
+```php
+class ClassName
+{
+    /**
+     * @Wordpress\Stylesheet
+     */
+     public $myStyle = 'assets/css/stylesheet-name.css';
+
+    /**
+     * @Wordpress\Script( deps={"mwp"} )
+     */
+     public $myScript = 'assets/js/script-name.js';
+    
+    /**
+     * ...
+     */
+     public function someFunc()
+     {
+        // use the stylesheet on this page
+        $this->getPlugin()->useStyle( $this->myStyle );
+
+        // use the script on this page, pass it some local variables
+        $this->getPlugin()->useScript( $this->myScript, array(
+            'setting1' => $this->getPlugin()->getSetting( 'setting1' ),
+        ) );
+     }
+}
+```
