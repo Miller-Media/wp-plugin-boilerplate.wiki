@@ -173,7 +173,9 @@ Modern Wordpress provides a bootstrap class which implements the Active Record d
 
 ### Create a database table and begin tracking it in your plugin
 
-Use the WP CLI to add the table name (without the wp_ prefix) to your plugin meta data. By doing this, the current structure of your database table will be built into your plugin whenever you build it using<br> `$ wp mwp build-plugin ...`. If you have multiple tables to track, include all their names separated by commas.
+Use the WP CLI to add the table name (without the wp_ prefix) to your plugin meta data. By doing this, the current structure of your database table will be built into your plugin whenever you build it using: `$ wp mwp build-plugin ...`. 
+
+If you have multiple tables to track, include all their names separated by commas.
 ```
 $ wp mwp update-meta myplugin-slug --tables="table_name"
 ```
