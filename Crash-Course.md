@@ -122,3 +122,47 @@ class ClassName
      }
 }
 ```
+
+## Javascript Module Programming
+
+Javascript modules that you create using the WP CLI will be generated with scaffolding that allows convenient use of the MVVM design pattern to keep your module code conveniently decoupled from your HTML via view models and data bindings.
+
+They key concept with MVVM is that the business logic in the javascript module should not be concerned with how the HTML (view) is constructed or implemented. It will simply conduct its business and populate its internal data into a ViewModel javascript object. Your HTML templates can then bind themselves to data in your view models as they see fit to display it however they like.
+
+Here is an example of how that works:
+
+```javascript
+var mainController = mwp.controller( 'controller-name', 
+{
+    init: function()
+    {
+        mainController.viewModel = {
+            setting1: ko.observable( mainController.local.setting1 ),
+            sayHi: function() {
+                mainController.viewModel.setting1( 'Hello World!' );
+            }
+        };
+    }
+});
+```
+**Brief explanation of what's going on here:**<br>
+* `mwp.controller()` is registering the controller by the name of `controller-name` with modern wordpress.
+* The `init()` function is called on the controller automatically when the page has loaded.
+* The `viewModel` property of the controller is what is exposed to your HTML for data bindings.
+* The `ko.observable()` wrapper is what allows your HTML to automatically update when that value changes.
+* The `setting1` property of the view model is not an actual value, but a function that returns/sets a value.
+
+### Binding your HTML to your ViewModel
+
+```html
+<div data-view-model="controller-name">
+  <h1 data-bind="text: setting1"></h1>
+  <button data-bind="click: sayHi">Say Hi!</button>
+</div>
+```
+
+**Brief explanation:**<br>
+* The `data-view-model` attribute links the html structure to the view model from your controller.
+* The `data-bind` attribute on the H1 element will keep the text inside the element synchronized with the value contained in your setting1 observable value on your view model.
+* The `data-bind` attribute on the button triggers the `sayHi` function on your view model when it is clicked.
+* The `sayHi` function in your view model updates the value in the `setting1` observable, and your H1 element magically changes its text.
